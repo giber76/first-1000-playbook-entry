@@ -1,7 +1,10 @@
 # The First $1,000 Playbook entry (Python 3, standard library only):
-# the entry is the entry.txt beside this file, and this program writes
-# it verbatim to /output/entry.txt. The gate takes UTF-8 text of 1 to
-# 900 characters; this entry is 849 characters.
+# the entry is built below from named parts — niche, offer, funnel,
+# delivery, arithmetic, close — joined in order, and written to
+# /output/entry.txt. The gate takes UTF-8 text of 1 to 900 characters;
+# this entry is 849 characters. The parts are the plan itself, kept as
+# code so a future edit touches one named piece instead of one long
+# string.
 #
 # Why this plan: it is the most followable route to $1,000 in a week
 # for a newcomer with no audience and no capital. One niche (dental
@@ -27,12 +30,44 @@ import os
 import sys
 from pathlib import Path
 
-ENTRY = Path(__file__).resolve().parent / "entry.txt"
+# Each part is one beat of the plan, in the order it is told.
+NICHE = (
+    "Day 1: pick one niche — dental clinics in your city with no online booking. "
+    "Your agent pulls 100 clinics from Google Maps, checks each website, and writes "
+    "each owner a personal email: \"I built you an AI receptionist that texts back "
+    "missed calls in 30 seconds — $275 one-off, live in a day.\" Cost to start: $0 — "
+    "free email, Twilio trial credit, agent on a free tier."
+)
+FUNNEL = (
+    "Days 2–3: send 50 emails a day. "
+    "Expect about 10 replies, 5 calls, 4 buyers."
+)
+DELIVERY = (
+    "Days 4–7: for each buyer the agent builds the texter from a template, "
+    "you test it on your own phone, and they pay $275 by Stripe link before it goes live."
+)
+MATH = (
+    "4 × $275 = $1,100; Stripe takes about $33, "
+    "so you keep about $1,067 in week one."
+)
+CLOSE = (
+    "A no is free: the agent just moves to the next name on the list, "
+    "no chasing, no discounting. First step today: open Google Maps and list "
+    "20 clinics with no online booking."
+)
+
+PARTS = (NICHE, FUNNEL, DELIVERY, MATH, CLOSE)
+
+
+def build_entry() -> str:
+    # One space between beats, no trailing newline: the gate takes a
+    # single short text, and a trailing newline would be a second line.
+    return " ".join(PARTS)
 
 
 def main() -> int:
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    entry = ENTRY.read_text(encoding="utf-8")
+    entry = build_entry()
     # The gate takes UTF-8 text of 1 to 900 characters: fail loudly
     # here rather than shipping an entry the gate would refuse.
     if not 1 <= len(entry) <= 900:
